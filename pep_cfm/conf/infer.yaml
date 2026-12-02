@@ -1,0 +1,23 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+
+checkpoint: null
+pseudo_file: null
+hla_file: null
+seed: null
+proj_seed: null
+jitter_std: null
+ode_solver: null
+ode_steps: null
+inference_seed: null
+
+batch_size: 256
+samples_per_hla: 1000
+netmhcpan: null
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d_%H-%M-%S-%f}
+  job:
+    chdir: false

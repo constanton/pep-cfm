@@ -1,0 +1,25 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+
+seed: 46
+proj_seed: 0
+pseudo_file: null
+train_data: null
+jitter_std: 0.0
+ode_solver: midpoint
+ode_steps: 20
+inference_seed: null
+
+epochs: 300
+batch_size: 256
+ema: true
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d_%H-%M-%S-%f}
+  sweep:
+    dir: outputs/multirun/${now:%Y-%m-%d_%H-%M-%S-%f}
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false
